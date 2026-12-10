@@ -159,9 +159,20 @@ def og_image():
     s = "COLECTA NAVIDEÑA 2026"
     sw = tracked_width(d, s, sub, 6)
     tracked(d, ((W - sw) / 2, 212), s, sub, gold, 6)
-    info = "DOMINGO 13 DE DICIEMBRE · 5:30 PM · C.C. SEDENA (SANTA LUCÍA)"
-    iw = tracked_width(d, info, mont, 3)
-    tracked(d, ((W - iw) / 2, H - 78), info, mont, cream, 3)
+    info = "DOMINGO 13 DE DICIEMBRE · 5:30 PM · COLEGIO MARIE CURIE (TECÁMAC)"
+    size, track = 26, 3
+    iw = tracked_width(d, info, mont, track)
+    while iw > W - 120 and size > 16:  # reduce la letra hasta dejar ~60 px de margen por lado
+        size -= 1
+        track = 2
+        mont_raw.seek(0)
+        mont = ImageFont.truetype(mont_raw, size)
+        try:
+            mont.set_variation_by_axes([600])
+        except Exception:
+            pass
+        iw = tracked_width(d, info, mont, track)
+    tracked(d, ((W - iw) / 2, H - 78 + (26 - size) / 2), info, mont, cream, track)
     img.convert("RGB").save(PUBLIC / "og-image.jpg", "JPEG", quality=84, optimize=True, progressive=True)
 
 
